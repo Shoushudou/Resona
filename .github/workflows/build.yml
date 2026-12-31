@@ -1,0 +1,85 @@
+name: Build Resona
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resona-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RESONA_KEYSTORE_B64: ${{ secrets.RESONA_KEYSTORE_B64 }}
+      RESONA_KEYSTORE_PASSWORD: ${{ secrets.RESONA_KEYSTORE_PASSWORD }}
+      RESONA_KEY_ALIAS: ${{ secrets.RESONA_KEY_ALIAS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configure Android SDK
+        run: |
+          set -e
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "${ANDROID_HOME}" -name sdkmanager -type f | head -1)"
+          fi
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+          echo "${SDKMANAGER%/*}" >> "$GITHUB_PATH"
+          echo "NDK_HOME=${ANDROID_HOME}/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+
+      - name: Install Android SDK packages
+        run: |
+          "$SDKMANAGER" "platform-tools" "platforms;android-37.1" "build-tools;37.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release APKs (unsigned)
+        run: >
+          ./gradlew :app:assembleRelease
+          -Presona.enableAbiSplits=true
+          -Presona.disableReleaseSigning=true
+          -PAPP_VERSION_NAME=0.1.0-dev
+          -PAPP_VERSION_CODE=1000001
+
+      - name: Sign APKs
+        if: env.RESONA_KEYSTORE_B64 != ''
+        run: |
+          set -e
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+          printf '%s' "$RESONA_KEYSTORE_B64" | base64 -d > /tmp/resona.jks
+          mkdir -p signed-apks
+          for abi in arm64-v8a armeabi-v7a; do
+            apk="app/build/outputs/apk/release/app-$abi-release-unsigned.apk"
+            "$tools/zipalign" -f -p 4 "$apk" "signed-apks/aligned-$abi.apk"
+            "$tools/apksigner" sign --ks /tmp/resona.jks --ks-key-alias "$RESONA_KEY_ALIAS" \
+              --ks-pass env:RESONA_KEYSTORE_PASSWORD --key-pass env:RESONA_KEYSTORE_PASSWORD \
+              --out "signed-apks/resona-0.1.0-dev-$abi.apk" "signed-apks/aligned-$abi.apk"
+            "$tools/apksigner" verify --verbose "signed-apks/resona-0.1.0-dev-$abi.apk" | head -3
+          done
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: resona-release-apks
+          path: |
+            signed-apks/resona-*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

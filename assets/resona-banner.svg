@@ -1,0 +1,5 @@
+<svg width="900" height="240" viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="240" fill="none"/>
+  <text x="450" y="140" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="110" letter-spacing="-2" fill="#9be15d">Resona</text>
+  <text x="450" y="190" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="500" font-size="24" fill="#7f8c8d" letter-spacing="4">MUSIC PLAYER</text>
+</svg>

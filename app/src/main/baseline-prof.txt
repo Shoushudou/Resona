@@ -1,0 +1,75 @@
+# Compiles the code behind the screens people open daily before its first use. The recorded profile
+# in src/release/generated marks most methods as only started (S, P), and ART compiles hot (H) ones.
+# Left out on purpose: screens opened once or rarely, such as setup, backup, login, share and recap.
+# Every rule makes the installed app larger. Check size and cold start before adding a package.
+
+# App shell
+HSPLcom/shoushudou/resona/MainActivity**->**(**)**
+HSPLcom/shoushudou/resona/NavBarShapeCache;->**(**)**
+HSPLcom/shoushudou/resona/DynamicSmoothCornerShape;->**(**)**
+HSPLcom/shoushudou/resona/presentation/splash/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/navigation/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/model/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/utils/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/library/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/selection/**->**(**)**
+HSPLcom/shoushudou/resona/ui/theme/**->**(**)**
+
+# View models and state holders
+HSPLcom/shoushudou/resona/presentation/viewmodel/**->**(**)**
+
+# Playback service
+HSPLcom/shoushudou/resona/data/service/MusicService**->**(**)**
+HSPLcom/shoushudou/resona/data/service/player/**->**(**)**
+
+# Player, queue and lyrics
+HSPLcom/shoushudou/resona/presentation/components/player/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/scoped/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/subcomps/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/snapping/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*UnifiedPlayer**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*PlayerInternalNavigationBar**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*Queue**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*Lyric**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*AlbumCarousel**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*Wavy**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*MarqueeText**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*HalfResolutionBlur**->**(**)**
+
+# Shared by most screens
+HSPLcom/shoushudou/resona/presentation/components/collage/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/expressive/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*AlbumArt**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*SmartImage**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*Screen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*Collaps**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*TopBar**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*ExpressiveScrollBar**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*MediaDetailHero**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*PlaylistCo**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*Section**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*StatsOverviewCard**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*SongInfoBottomSheet**->**(**)**
+HSPLcom/shoushudou/resona/presentation/components/*SwipeToQueueBox**->**(**)**
+
+# Screens
+HSPLcom/shoushudou/resona/presentation/screens/*HomeScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*Library**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*SearchScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/search/**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*AlbumDetailScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*ArtistDetailScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*PlaylistDetailScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*GenreDetailScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*DailyMixScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*RecentlyPlayedScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*StatsScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*TabAnimation**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/SettingsScreenKt**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/ComposableSingletons$SettingsScreenKt**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*SettingsCategoryScreen**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*SettingsComponents**->**(**)**
+HSPLcom/shoushudou/resona/presentation/screens/*SettingsMainList**->**(**)**
+HSPLcom/shoushudou/resona/presentation/equalizer/*Equalizer**->**(**)**
+HSPLcom/shoushudou/resona/presentation/equalizer/*Band**->**(**)**
+HSPLcom/shoushudou/resona/presentation/equalizer/*CurveCard**->**(**)**
